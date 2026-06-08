@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-    <link rel="stylesheet" href="css/style.css?v=3">
+    <link rel="stylesheet" href="css/style.css?v=4">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body>
@@ -30,6 +30,7 @@
             </button>
             <div class="nav-links" id="nav-links">
                 <a href="#suite">Suite</a>
+                <a href="#foundation">Foundation</a>
                 <a href="#workflow">How it works</a>
                 <a href="#principles">Principles</a>
                 <a href="https://github.com/provabl" target="_blank" rel="noopener noreferrer" aria-label="GitHub org (opens in new tab)">GitHub</a>
@@ -80,7 +81,7 @@
             <section id="suite" class="suite" aria-labelledby="suite-heading">
                 <div class="section-header">
                     <h2 id="suite-heading">The Provabl Suite</h2>
-                    <p>Four tools, one compliance loop. Each has exactly one job.</p>
+                    <p>Four tools, one compliance loop — over a shared attestation kernel. Each has exactly one job.</p>
                 </div>
 
                 <div class="suite-grid">
@@ -154,6 +155,37 @@
                 </div>
             </section>
 
+            <!-- Foundation -->
+            <section id="foundation" class="foundation" aria-labelledby="foundation-heading">
+                <div class="section-header">
+                    <h2 id="foundation-heading">The Foundation Beneath the Suite</h2>
+                    <p>The four tools gather and appraise evidence through one shared kernel.</p>
+                </div>
+
+                <a href="https://github.com/provabl/evidence" class="foundation-card" aria-label="evidence — attestation kernel">
+                    <div class="foundation-main">
+                        <div class="foundation-tag">Attestation kernel</div>
+                        <div class="foundation-name">evidence</div>
+                        <p class="foundation-desc">
+                            A policy decision point answers <em>"is this allowed?"</em> — not
+                            <em>"is this fact true, and how do I know?"</em> evidence is the layer
+                            that answers the second question. It is the Copland attestation model —
+                            terms, typed evidence, appraisal, freshness — in Go, sitting one layer
+                            below Cedar. Each tool registers as one <code>(ASP, appraiser)</code> pair;
+                            appraisal produces a verdict, and Cedar acts on it. The two never merge.
+                        </p>
+                        <span class="foundation-cta" aria-hidden="true">github.com/provabl/evidence →</span>
+                    </div>
+                    <ul class="foundation-claims" aria-label="What evidence provides">
+                        <li>Appraised, fresh facts — not bare, forgeable assertions</li>
+                        <li>Challenge/response freshness spine (nonce + signature) in the kernel</li>
+                        <li>One lowering path to Cedar attributes — surfaces overall pass as <code>attested</code></li>
+                        <li>vet, qualify &amp; attest each become a registered evidence provider</li>
+                        <li>attest stays the decision point — it consumes the kernel, never absorbs it</li>
+                    </ul>
+                </a>
+            </section>
+
             <!-- Workflow -->
             <section id="workflow" class="workflow" aria-labelledby="workflow-heading">
                 <div class="section-header">
@@ -223,6 +255,10 @@
                         <p>qualify writes IAM tags on training completion. Cedar policies evaluate those tags before granting data access. No training means no access — enforced at the policy level.</p>
                     </div>
                     <div class="principle">
+                        <h3>Appraised, Not Asserted</h3>
+                        <p>Facts the policy engine trusts — training completion, workload provenance — are appraised evidence with a freshness challenge, produced through the <code>evidence</code> kernel. Not bare tags anyone could forge.</p>
+                    </div>
+                    <div class="principle">
                         <h3>Open Core</h3>
                         <p>Compilers, policy schemas, CLI tools, and framework definitions are open source. Commercial features fund ongoing development.</p>
                     </div>
@@ -248,6 +284,7 @@
                     <a href="https://ground.provabl.dev">ground</a>
                     <a href="https://qualify.provabl.dev">qualify</a>
                     <a href="https://vet.provabl.dev">vet</a>
+                    <a href="https://github.com/provabl/evidence">evidence</a>
                     <a href="https://github.com/provabl">GitHub</a>
                     <a href="https://github.com/provabl/attest/issues">Issues</a>
                 </nav>

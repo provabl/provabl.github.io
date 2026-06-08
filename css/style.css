@@ -343,6 +343,79 @@ body {
 .card-purple .product-cta { color: var(--accent-purple); }
 .card-amber  .product-cta { color: var(--accent-amber); }
 
+/* ── Foundation (evidence kernel) ────────────────────── */
+.foundation { padding: 1rem 0 4rem; }
+
+/* A single wide card, visually distinct from the four tool cards: it is the
+   layer beneath them, not a peer. Slate accent + left rule signal "foundation". */
+.foundation-card {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--text-secondary);
+    border-radius: 12px;
+    padding: 2rem 2.25rem;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s;
+}
+.foundation-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    border-left-color: var(--text-primary);
+}
+@media (max-width: 700px) {
+    .foundation-card { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.5rem 1.5rem; }
+}
+.foundation-tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    margin-bottom: 0.875rem;
+    background: var(--bg-code);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+}
+.foundation-name {
+    font-size: 1.4rem; font-weight: 800;
+    letter-spacing: -0.02em; margin-bottom: 0.6rem;
+    color: var(--text-primary);
+}
+.foundation-desc {
+    color: var(--text-secondary); font-size: 0.9rem;
+    line-height: 1.7; margin-bottom: 1.25rem;
+}
+.foundation-desc em { color: var(--text-primary); font-style: italic; }
+.foundation-desc code {
+    font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
+    font-size: 0.82em; background: var(--bg-code);
+    padding: 0.1em 0.35em; border-radius: 3px; border: 1px solid var(--border);
+}
+.foundation-cta {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.84rem; font-weight: 700; color: var(--text-primary);
+}
+.foundation-claims {
+    list-style: none; display: flex; flex-direction: column; gap: 0.45rem;
+    align-self: center;
+}
+.foundation-claims li {
+    font-size: 0.85rem; color: var(--text-muted);
+    display: flex; align-items: baseline; gap: 0.5rem;
+}
+.foundation-claims li::before { content: '–'; flex-shrink: 0; }
+.foundation-claims code {
+    font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
+    font-size: 0.85em; background: var(--bg-code);
+    padding: 0.1em 0.3em; border-radius: 3px; border: 1px solid var(--border);
+}
+
 /* ── Workflow ────────────────────────────────────────── */
 .workflow {
     padding: 4rem 0;
