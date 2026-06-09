@@ -159,7 +159,7 @@
             <section id="foundation" class="foundation" aria-labelledby="foundation-heading">
                 <div class="section-header">
                     <h2 id="foundation-heading">The Foundation Beneath the Suite</h2>
-                    <p>The four tools gather and appraise evidence through one shared kernel.</p>
+                    <p>The four tools gather and appraise evidence through one shared kernel — and the runtime itself is attested.</p>
                 </div>
 
                 <a href="https://github.com/provabl/evidence" class="foundation-card" aria-label="evidence — attestation kernel">
@@ -182,6 +182,28 @@
                         <li>One lowering path to Cedar attributes — surfaces overall pass as <code>attested</code></li>
                         <li>vet, qualify &amp; attest each become a registered evidence provider</li>
                         <li>attest stays the decision point — it consumes the kernel, never absorbs it</li>
+                    </ul>
+                </a>
+
+                <a href="https://github.com/provabl/nitro" class="foundation-card" aria-label="nitro — runtime attestation producer">
+                    <div class="foundation-main">
+                        <div class="foundation-tag">Runtime attestation</div>
+                        <div class="foundation-name">nitro</div>
+                        <p class="foundation-desc">
+                            The other layers attest <em>config</em>, <em>software</em>, and
+                            <em>people</em> — nitro attests the <em>runtime</em>: proving the node
+                            about to touch sensitive data is a known-good AWS Nitro Enclave. It
+                            verifies the enclave's signed attestation document through the kernel
+                            and writes the result where the suite already reads it.
+                        </p>
+                        <span class="foundation-cta" aria-hidden="true">github.com/provabl/nitro →</span>
+                    </div>
+                    <ul class="foundation-claims" aria-label="What nitro does">
+                        <li>Verifies COSE/CBOR Nitro attestation docs to the embedded AWS Nitro root</li>
+                        <li>Native nonce binding + PCR policy via the evidence kernel</li>
+                        <li>Writes <code>.nitro/attestation.json</code> → attest's <code>context.platform.*</code></li>
+                        <li>Tags the role <code>attest:nitro-attested</code> → ground's IAM SCP gates on it</li>
+                        <li>The producer that closes the runtime-attestation loop end to end</li>
                     </ul>
                 </a>
             </section>
@@ -285,13 +307,14 @@
                     <a href="https://qualify.provabl.dev">qualify</a>
                     <a href="https://vet.provabl.dev">vet</a>
                     <a href="https://github.com/provabl/evidence">evidence</a>
+                    <a href="https://github.com/provabl/nitro">nitro</a>
                     <a href="https://github.com/provabl">GitHub</a>
                     <a href="https://github.com/provabl/attest/issues">Issues</a>
                 </nav>
             </div>
             <div class="footer-bottom">
                 <span>Made by <a href="https://github.com/scttfrdmn">@scttfrdmn</a></span>
-                <span>© 2026 Scott Friedman. Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache License 2.0</a>.</span>
+                <span>© 2026 Playground Logic LLC. Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache License 2.0</a>.</span>
             </div>
         </footer>
     </div>
