@@ -14,10 +14,14 @@
     --accent-green: #15803d;
     --accent-purple: #6d28d9;
     --accent-amber: #b45309;
+    --accent-rose: #be123c;
+    --accent-teal: #0f766e;
     --accent-blue-soft: #e0f2fe;
     --accent-green-soft: #dcfce7;
     --accent-purple-soft: #ede9fe;
     --accent-amber-soft: #fef3c7;
+    --accent-rose-soft: #ffe4e6;
+    --accent-teal-soft: #ccfbf1;
     --accent-blue-mid: #7dd3fc;
     --accent-green-mid: #86efac;
     --accent-purple-mid: #c4b5fd;
@@ -43,10 +47,14 @@
     --accent-green: #4ade80;
     --accent-purple: #a78bfa;
     --accent-amber: #fbbf24;
+    --accent-rose: #fb7185;
+    --accent-teal: #2dd4bf;
     --accent-blue-soft: rgba(56, 189, 248, 0.1);
     --accent-green-soft: rgba(74, 222, 128, 0.1);
     --accent-purple-soft: rgba(167, 139, 250, 0.1);
     --accent-amber-soft: rgba(251, 191, 36, 0.1);
+    --accent-rose-soft: rgba(251, 113, 133, 0.1);
+    --accent-teal-soft: rgba(45, 212, 191, 0.1);
     --accent-blue-mid: #0369a1;
     --accent-green-mid: #15803d;
     --accent-purple-mid: #6d28d9;
@@ -342,6 +350,31 @@ body {
 .card-green  .product-cta { color: var(--accent-green); }
 .card-purple .product-cta { color: var(--accent-purple); }
 .card-amber  .product-cta { color: var(--accent-amber); }
+
+/* Roadmap (future) tools: rose = vendor, teal = observe. Same card shape as the
+   shipping tools but rendered in the "On the roadmap" section, dimmed + badged. */
+.card-rose:hover { border-color: var(--accent-rose); }
+.card-teal:hover { border-color: var(--accent-teal); }
+.card-rose  .product-tag { background: var(--accent-rose-soft); color: var(--accent-rose); }
+.card-teal  .product-tag { background: var(--accent-teal-soft); color: var(--accent-teal); }
+[data-theme="dark"] .card-rose .product-tag { background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.2); }
+[data-theme="dark"] .card-teal .product-tag { background: rgba(45, 212, 191, 0.12);  border: 1px solid rgba(45, 212, 191, 0.2); }
+.card-rose  .product-name { color: var(--accent-rose); }
+.card-teal  .product-name { color: var(--accent-teal); }
+.card-rose  .product-cta { color: var(--accent-rose); }
+.card-teal  .product-cta { color: var(--accent-teal); }
+
+/* "Coming soon" badge on roadmap cards — keeps the site honest: these have no
+   repo or *.provabl.dev site yet, so the card links to the spec on GitHub. */
+.product-card.is-future { opacity: 0.92; }
+.soon-badge {
+    display: inline-block; margin-left: 0.5rem;
+    padding: 0.1rem 0.5rem; border-radius: 999px;
+    font-size: 0.66rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    background: var(--bg-code); color: var(--text-muted);
+    border: 1px solid var(--border); vertical-align: middle;
+}
 
 /* ── Foundation (evidence kernel) ────────────────────── */
 .foundation { padding: 1rem 0 4rem; }

@@ -31,6 +31,7 @@
             <div class="nav-links" id="nav-links">
                 <a href="#suite">Suite</a>
                 <a href="#foundation">Foundation</a>
+                <a href="#roadmap">Roadmap</a>
                 <a href="#workflow">How it works</a>
                 <a href="#principles">Principles</a>
                 <a href="https://github.com/provabl" target="_blank" rel="noopener noreferrer" aria-label="GitHub org (opens in new tab)">GitHub</a>
@@ -208,6 +209,52 @@
                 </a>
             </section>
 
+            <!-- Roadmap (future tools) -->
+            <section id="roadmap" class="suite" aria-labelledby="roadmap-heading">
+                <div class="section-header">
+                    <h2 id="roadmap-heading">On the Roadmap</h2>
+                    <p>Two tools specified, not yet built. Each has a published spec; neither has a repo yet.</p>
+                </div>
+
+                <div class="suite-grid">
+                    <a href="https://github.com/provabl/provabl/blob/main/business/vendor-product-spec.md" class="product-card card-rose is-future" aria-label="vendor — AWS account vendor (future)">
+                        <div class="product-tag">Infrastructure</div>
+                        <div class="product-name">vendor<span class="soon-badge">Spec</span></div>
+                        <p class="product-desc">
+                            An AWS account vendor — lighter than Control Tower / Account Factory,
+                            Provabl-integrated. Vends compliant accounts on demand into a
+                            ground-deployed (or any) org. Sibling to ground.
+                        </p>
+                        <ul class="product-claims" aria-label="What vendor will do">
+                            <li>On-demand AWS account vending under any target OU</li>
+                            <li>Catalog-driven SRE types — correct baseline applied at birth</li>
+                            <li>Reuses ground's baseline stacks; runs <code>attest compile</code> pre-flight</li>
+                            <li>Drops into a ground org, a hand-built org, or under AFT</li>
+                            <li>Exports a per-account meta for <code>attest init</code></li>
+                        </ul>
+                        <span class="product-cta" aria-hidden="true">Read the spec →</span>
+                    </a>
+
+                    <a href="https://github.com/provabl/provabl/blob/main/business/observe-product-spec.md" class="product-card card-teal is-future" aria-label="observe — cross-account observability plane (future)">
+                        <div class="product-tag">Observability</div>
+                        <div class="product-name">observe<span class="soon-badge">Spec</span></div>
+                        <p class="product-desc">
+                            A continuous, cross-account observability plane over the whole suite —
+                            a background process, visual in at least one modality. Read-only:
+                            it watches what the other tools decide, across the estate.
+                        </p>
+                        <ul class="product-claims" aria-label="What observe will do">
+                            <li>Aggregates every tool's outputs across all accounts/SREs</li>
+                            <li>Live estate dashboard — posture, decisions, training, gates, attestation</li>
+                            <li>Correlates signals across tools (denial ↔ training ↔ workload)</li>
+                            <li>Trend &amp; drift over time; cross-account alerting</li>
+                            <li>Complements attest's per-org evaluation — never decides or writes policy</li>
+                        </ul>
+                        <span class="product-cta" aria-hidden="true">Read the spec →</span>
+                    </a>
+                </div>
+            </section>
+
             <!-- Workflow -->
             <section id="workflow" class="workflow" aria-labelledby="workflow-heading">
                 <div class="section-header">
@@ -308,6 +355,8 @@
                     <a href="https://vet.provabl.dev">vet</a>
                     <a href="https://github.com/provabl/evidence">evidence</a>
                     <a href="https://github.com/provabl/nitro">nitro</a>
+                    <a href="https://github.com/provabl/provabl/blob/main/business/vendor-product-spec.md">vendor</a>
+                    <a href="https://github.com/provabl/provabl/blob/main/business/observe-product-spec.md">observe</a>
                     <a href="https://github.com/provabl">GitHub</a>
                     <a href="https://github.com/provabl/attest/issues">Issues</a>
                 </nav>
