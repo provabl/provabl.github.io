@@ -187,6 +187,7 @@ body {
 .word-attest { color: var(--accent-green); }
 .word-qualify { color: var(--accent-purple); }
 .word-vet     { color: var(--accent-amber); }
+.word-steward { color: var(--accent-cyan); }
 
 .hero-sub {
     font-size: 1.1rem;
