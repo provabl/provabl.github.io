@@ -16,12 +16,14 @@
     --accent-amber: #b45309;
     --accent-rose: #be123c;
     --accent-teal: #0f766e;
+    --accent-cyan: #0e7490;
     --accent-blue-soft: #e0f2fe;
     --accent-green-soft: #dcfce7;
     --accent-purple-soft: #ede9fe;
     --accent-amber-soft: #fef3c7;
     --accent-rose-soft: #ffe4e6;
     --accent-teal-soft: #ccfbf1;
+    --accent-cyan-soft: #cffafe;
     --accent-blue-mid: #7dd3fc;
     --accent-green-mid: #86efac;
     --accent-purple-mid: #c4b5fd;
@@ -49,12 +51,14 @@
     --accent-amber: #fbbf24;
     --accent-rose: #fb7185;
     --accent-teal: #2dd4bf;
+    --accent-cyan: #22d3ee;
     --accent-blue-soft: rgba(56, 189, 248, 0.1);
     --accent-green-soft: rgba(74, 222, 128, 0.1);
     --accent-purple-soft: rgba(167, 139, 250, 0.1);
     --accent-amber-soft: rgba(251, 191, 36, 0.1);
     --accent-rose-soft: rgba(251, 113, 133, 0.1);
     --accent-teal-soft: rgba(45, 212, 191, 0.1);
+    --accent-cyan-soft: rgba(34, 211, 238, 0.1);
     --accent-blue-mid: #0369a1;
     --accent-green-mid: #15803d;
     --accent-purple-mid: #6d28d9;
@@ -260,7 +264,7 @@ body {
 .suite-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
+    grid-auto-rows: 1fr;
     gap: 1.25rem;
 }
 @media (max-width: 600px) {
@@ -350,6 +354,13 @@ body {
 .card-green  .product-cta { color: var(--accent-green); }
 .card-purple .product-cta { color: var(--accent-purple); }
 .card-amber  .product-cta { color: var(--accent-amber); }
+
+/* cyan = steward (data layer) — the 5th shipping suite card. */
+.card-cyan:hover { border-color: var(--accent-cyan); }
+.card-cyan  .product-tag { background: var(--accent-cyan-soft); color: var(--accent-cyan); }
+[data-theme="dark"] .card-cyan .product-tag { background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.2); }
+.card-cyan  .product-name { color: var(--accent-cyan); }
+.card-cyan  .product-cta { color: var(--accent-cyan); }
 
 /* Roadmap (future) tools: rose = vendor, teal = observe. Same card shape as the
    shipping tools but rendered in the "On the roadmap" section, dimmed + badged. */
@@ -487,6 +498,7 @@ body {
 .wf-ground  { color: var(--accent-blue);  font-weight: 700; }
 .wf-attest  { color: var(--accent-green); font-weight: 700; }
 .wf-vet     { color: var(--accent-amber); font-weight: 700; }
+.wf-steward { color: var(--accent-cyan);  font-weight: 700; }
 .wf-arg     { color: var(--text-secondary); }
 .wf-out     {
     display: block; padding-left: 1rem;

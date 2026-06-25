@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-    <link rel="stylesheet" href="css/style.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=5">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body>
@@ -55,8 +55,9 @@
                     <span class="word-vet">Vet</span> your software.
                 </h1>
                 <p class="hero-sub">
-                    A suite of open-source tools for deploying, enforcing, proving compliance,
-                    and verifying software supply chains in AWS Secure Research Environments.
+                    A suite of open-source tools for deploying, enforcing, and proving compliance —
+                    verifying the software supply chain and the data brought in — in AWS Secure
+                    Research Environments.
                 </p>
                 <div class="hero-buttons">
                     <a href="https://github.com/provabl/attest" class="btn btn-primary">Get started with attest</a>
@@ -82,7 +83,7 @@
             <section id="suite" class="suite" aria-labelledby="suite-heading">
                 <div class="section-header">
                     <h2 id="suite-heading">The Provabl Suite</h2>
-                    <p>Four tools, one compliance loop — over a shared attestation kernel. Each has exactly one job.</p>
+                    <p>Five tools, one compliance loop — over a shared attestation kernel. Each has exactly one job.</p>
                 </div>
 
                 <div class="suite-grid">
@@ -153,6 +154,24 @@
                         </ul>
                         <span class="product-cta" aria-hidden="true">vet.provabl.dev →</span>
                     </a>
+
+                    <a href="https://github.com/provabl/steward" class="product-card card-cyan" aria-label="steward — data-ingestion stewardship">
+                        <div class="product-tag">Data</div>
+                        <div class="product-name">steward</div>
+                        <p class="product-desc">
+                            Govern data brought <em>into</em> the boundary (move-to-compute). Where vet
+                            qualifies the software, steward qualifies the data — it records provenance and
+                            recomputes the digest before attest will gate a read on it.
+                        </p>
+                        <ul class="product-claims" aria-label="What steward does">
+                            <li>Records ingestion provenance: source, digest, governing DUA, authority</li>
+                            <li>Recomputes the digest — <code>integrity_verified</code>, not asserted</li>
+                            <li>Appraises through the <code>evidence</code> kernel's <code>data://</code> pair</li>
+                            <li>Writes <code>.steward/gate-result.json</code> → <code>context.data.*</code></li>
+                            <li>Governance, not transport — the mover (Globus/DataSync/s3) is pluggable</li>
+                        </ul>
+                        <span class="product-cta" aria-hidden="true">github.com/provabl/steward →</span>
+                    </a>
                 </div>
             </section>
 
@@ -160,7 +179,7 @@
             <section id="foundation" class="foundation" aria-labelledby="foundation-heading">
                 <div class="section-header">
                     <h2 id="foundation-heading">The Foundation Beneath the Suite</h2>
-                    <p>The four tools gather and appraise evidence through one shared kernel — and the runtime itself is attested.</p>
+                    <p>The suite tools gather and appraise evidence through one shared kernel — and the runtime itself is attested, by enclave (nitro) or boot chain (tpm).</p>
                 </div>
 
                 <a href="https://github.com/provabl/evidence" class="foundation-card" aria-label="evidence — attestation kernel">
@@ -203,8 +222,30 @@
                         <li>Verifies COSE/CBOR Nitro attestation docs to the embedded AWS Nitro root</li>
                         <li>Native nonce binding + PCR policy via the evidence kernel</li>
                         <li>Writes <code>.nitro/attestation.json</code> → attest's <code>context.platform.*</code></li>
-                        <li>Tags the role <code>attest:nitro-attested</code> → ground's IAM SCP gates on it</li>
+                        <li>Tags the role <code>attest:enclave-attested</code> → ground's IAM SCP gates on it</li>
                         <li>The producer that closes the runtime-attestation loop end to end</li>
+                    </ul>
+                </a>
+
+                <a href="https://github.com/provabl/tpm" class="foundation-card" aria-label="tpm — boot-chain attestation producer">
+                    <div class="foundation-main">
+                        <div class="foundation-tag">Runtime attestation</div>
+                        <div class="foundation-name">tpm</div>
+                        <p class="foundation-desc">
+                            The NitroTPM counterpart to nitro: where nitro proves
+                            <em>"running in a known-good enclave,"</em> tpm proves <em>"booted a
+                            known-good OS"</em> on an ordinary EC2 instance. It reads a TPM 2.0 quote
+                            and verifies the boot measurements through the same kernel — no enclave
+                            required. Different claim, so a deliberately different tag.
+                        </p>
+                        <span class="foundation-cta" aria-hidden="true">github.com/provabl/tpm →</span>
+                    </div>
+                    <ul class="foundation-claims" aria-label="What tpm does">
+                        <li>Reads a TPM 2.0 quote from NitroTPM (<code>/dev/tpmrm0</code>)</li>
+                        <li>Trust anchors to the AK/EK public key — AWS publishes no NitroTPM root CA</li>
+                        <li>Writes <code>.tpm/attestation.json</code> → attest's <code>context.platform.tpm_*</code></li>
+                        <li>Tags the role <code>attest:boot-attested</code> → ground's IAM SCP gates on it</li>
+                        <li>Split from nitro's tag per ADR 0003 — boot-attested ≠ enclave-attested</li>
                     </ul>
                 </a>
             </section>
@@ -291,7 +332,12 @@
                         <span class="wf-vet">vet</span> <span class="wf-arg">verify pipeline:v1.2 --min-slsa-level 2</span><br>
                         <span class="wf-out">✓ SLSA L2 provenance verified, no critical CVEs, Cedar attributes written</span>
                         <br>
-                        <span class="wf-comment"># Step 5 — attest makes the compliance claim</span><br>
+                        <span class="wf-comment"># Step 5 — steward proves the data brought in is intact and authorized</span><br>
+                        <span class="wf-steward">steward</span> <span class="wf-arg">provenance verify --dest s3://sre-genomic/dbgap/phs000178/</span><br>
+                        <span class="wf-steward">steward</span> <span class="wf-arg">gate --dest s3://sre-genomic/dbgap/phs000178/ --dua-required</span><br>
+                        <span class="wf-out">✓ Digest recomputed and matched, DUA current — context.data.* written</span>
+                        <br>
+                        <span class="wf-comment"># Step 6 — attest makes the compliance claim</span><br>
                         <span class="wf-attest">attest</span> <span class="wf-arg">scan</span><br>
                         <span class="wf-attest">attest</span> <span class="wf-arg">generate ssp --framework cmmc-level-2</span><br>
                         <span class="wf-out">✓ Compliant — 9 enforced, 21 partial, 80 AWS-covered, 0 gaps / 110 controls</span>
@@ -353,8 +399,10 @@
                     <a href="https://ground.provabl.dev">ground</a>
                     <a href="https://qualify.provabl.dev">qualify</a>
                     <a href="https://vet.provabl.dev">vet</a>
+                    <a href="https://github.com/provabl/steward">steward</a>
                     <a href="https://github.com/provabl/evidence">evidence</a>
                     <a href="https://github.com/provabl/nitro">nitro</a>
+                    <a href="https://github.com/provabl/tpm">tpm</a>
                     <a href="https://github.com/provabl/provabl/blob/main/business/vendor-product-spec.md">vendor</a>
                     <a href="https://github.com/provabl/provabl/blob/main/business/observe-product-spec.md">observe</a>
                     <a href="https://github.com/provabl">GitHub</a>
